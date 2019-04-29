@@ -2,14 +2,6 @@ Welcome!
 
 This wiki is intended to help developers to create/modify/delete CIMI resources in dataClay mf2c model. As a developer you will be able to directly modify dataClay model and generate dataClay Mf2c dockers so you can test what you need in your component. Once you have defined/tested your changes, you will be able to do a pull-request and dataClay team will release a new dataClay-Mf2c docker image if accepted.
 
-# Requirements 
-
-* java jdk 1.8
-* maven
-* docker-compose
-* docker
-* leiningen
-
 # 1. Changing the model
 
 The first thing you would like to do as a developer is to modify the CIMI resource model. For that you should take a look at https://github.com/mF2C/dataClay/tree/master/cimi_dataclay/model/src/CIMI. Each resource is represented as a Java class. Take into account the following: 
@@ -30,7 +22,14 @@ An attribute for each field in the CIMI resource spec, with the same name and ty
 
 # 2. Creating dataClay docker images for testing (only if you want to test it) 
 
-Once your model is properly defined, you probably would like to test it in your component. In order to do that we have created a script that builds the new docker images for you (you must have maven, leiningen,... specified in requirements section). 
+Once your model is properly defined, you probably would like to test it in your component. In order to do that we have created a script that builds the new docker images for you. For that you need the following requirements: 
+
+* java jdk 1.8
+* maven
+* docker-compose
+* docker
+* leiningen
+
 
 Please, run the script https://github.com/mF2C/dataClay/blob/master/cimi_dataclay/release.sh with the tag of your docker-image (for instance, if current version is dataclay 2.15, provide 2.16): 
 

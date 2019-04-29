@@ -4,15 +4,15 @@ This wiki is intended to help developers to create/modify/delete CIMI resources 
 
 # 1. Changing the model
 
-The first thing you would like to do as a developer is to modify the CIMI resource model. For that you should take a look at https://github.com/mF2C/dataClay/tree/master/cimi_dataclay/model/src/CIMI. Each resource is represented as a Java class. Take into account the following: 
+The first thing you need to do as a developer is to modify the dataClay resource model. For that you should modify the corresponding classes in https://github.com/mF2C/dataClay/tree/master/cimi_dataclay/model/src/CIMI. Each resource is represented as a Java class. Take into account the following: 
 
-An attribute for each field in the CIMI resource spec, with the same name and type.
+An attribute for each field in the CIMI resource spec, with the same name and type, and: 
 
-1. If it contains nested info or its a href, it is implemented as a Map<String, Object> where String is the field name, and Object is the value
+1. If it contains nested info or its a href, it is implemented as a Map<String, Object>
 
-2. If you want your class to be shared/visible in the Leader, please annotate the class with `@ReplicateInLeader`
+2. If you want your class to be shared/visible in the Leader, please annotate the class with `@ReplicateInLeader` (example: https://github.com/mF2C/dataClay/blob/master/cimi_dataclay/model/src/CIMI/DeviceDynamic.java) 
 
-3. if you want to synchronize your field with agent leaders: add following annotations to your field: 
+3. if you want to synchronize a specific field with agent leader, add following annotations to your field: 
 `@Replication.InMaster` and
 `@Replication.AfterUpdate(method = "replicateToDataClaysObjectIsFederatedWith", clazz = "dataclay.util.replication.SequentialConsistency")`
 
@@ -35,7 +35,7 @@ Please, run the script https://github.com/mF2C/dataClay/blob/master/cimi_datacla
 
 `bash release.sh 2.16`
 
-If everything works, this will create the following docker-images: 
+This will create the following docker-images: 
 
 * mf2c/dataclay-logicmodule:${TAG}
 * mf2c/dataclay-logicmodule:latest
@@ -48,13 +48,13 @@ where TAG is the tag you provided.
 
 # 3. Integrating in dataClay automatic tests 
 
-dataClay runs has some automatized tests that read a set of JSONs files from a folder and create/read cimi resources using them. The folder is located here: https://github.com/mF2C/dataClay/tree/master/cimi_dataclay/tests/jsons 
+dataClay has some automatized tests that read a set of JSONs files from a folder and create/read cimi resources using them. The folder is located here: https://github.com/mF2C/dataClay/tree/master/cimi_dataclay/tests/jsons 
 
-If you changed a resource, it would be a good practice to change the JSON file in jsons folder. If you added a new resource, it would be a good practice to add a new json file. Note that you don't need to add CIMI fields (acls, resourceId,...) in the json files but some of them have it. 
+If you changed a resource, it would be a good practice to change the JSON file in jsons folder. If you added a new resource, it would be a good practice to add a new json file. Note that you don't need to add "CIMI" fields (acls, resourceId,...) in the json files because they are optional in the dataClay testing system. 
 
 # 4. Final steps
 
-Once you have tested that the model is working properly with your changes, do a PR and dataClay team will check and publish new docker images and maven JARs for you. Once the PR is accepted you will be able to see which docker image has your changes. 
+Once you have tested that the model is working properly with your changes, do a PR in GitHub and dataClay team will check and publish new docker images and maven JARs for you. Once the PR is accepted you will be able to see which docker image version was released with your changes. 
 
-If you have any question or any suggestion on how to do this better, contact dgasull@bsc.es 
+If you have any question or any suggestion, contact dgasull@bsc.es 
 

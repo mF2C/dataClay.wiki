@@ -4,7 +4,7 @@ This wiki is intended to help developers to create/modify/delete CIMI resources 
 
 # 1. Changing the model
 
-The first thing you need to do as a developer is to modify the dataClay resource model. For that you should modify the corresponding classes in https://github.com/mF2C/dataClay/tree/master/cimi_dataclay/model/src/CIMI. Each resource is represented as a Java class. Take into account the following: 
+The first thing you need to do as a developer is to modify the dataClay resource model. For that you should modify the corresponding classes in https://github.com/mF2C/dataClay/tree/master/data_management/model/src/CIMI. Each resource is represented as a Java class. Take into account the following: 
 
 An attribute for each field in the CIMI resource spec, with the same name and type, and: 
 

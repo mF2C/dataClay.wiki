@@ -10,7 +10,7 @@ An attribute for each field in the CIMI resource spec, with the same name and ty
 
 1. If it contains nested info or its a href, it is implemented as a Map<String, Object>
 
-2. If you want your class to be shared/visible in the Leader, please annotate the class with `@ReplicateInLeader` (example: https://github.com/mF2C/dataClay/blob/master/cimi_dataclay/model/src/CIMI/DeviceDynamic.java) 
+2. If you want your class to be shared/visible in the Leader, please annotate the class with `@ReplicateInLeader` (example: https://github.com/mF2C/dataClay/blob/master/data_management/model/src/CIMI/DeviceDynamic.java) 
 
 3. if you want to synchronize a specific field with agent leader, add following annotations to your field: 
 `@Replication.InMaster` and
@@ -31,7 +31,7 @@ Once your model is properly defined, you probably would like to test it in your 
 * leiningen
 
 
-Please, run the script https://github.com/mF2C/dataClay/blob/master/cimi_dataclay/release.sh with the tag of your docker-image (for instance, if current version is dataclay 2.15, provide 2.16): 
+Please, run the script https://github.com/mF2C/dataClay/blob/master/data_management/release.sh with the tag of your docker-image (for instance, if current version is dataclay 2.15, provide 2.16): 
 
 `bash release.sh 2.16`
 
@@ -48,7 +48,7 @@ where TAG is the tag you provided.
 
 # 3. Integrating in dataClay automatic tests 
 
-dataClay has some automatized tests that read a set of JSONs files from a folder and create/read cimi resources using them. The folder is located here: https://github.com/mF2C/dataClay/tree/master/cimi_dataclay/tests/jsons 
+dataClay has some automatized tests that read a set of JSONs files from a folder and create/read cimi resources using them. The folder is located here: https://github.com/mF2C/dataClay/tree/master/data_management/tests/jsons 
 
 If you changed a resource, it would be a good practice to change the JSON file in jsons folder. If you added a new resource, it would be a good practice to add a new json file. Note that you don't need to add "CIMI" fields (acls, resourceId,...) in the json files because they are optional in the dataClay testing system. 
 
